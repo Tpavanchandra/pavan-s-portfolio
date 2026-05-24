@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Pavan Talladi</title>
+  <meta name="description" content="Learn more about Pavan Talladi — frontend developer focused on accessibility, semantic HTML, and responsive design.">
+  <meta name="author" content="Pavan Talladi">
+  <meta property="og:title" content="About | Pavan Talladi">
+  <meta property="og:description" content="Frontend developer focused on accessible, semantic, and performant web experiences.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #dfc08a;
+      --gold-faint: rgba(201, 169, 110, 0.04);
+      --gold-border: rgba(201, 169, 110, 0.25);
+      --bg: #0a0a0f;
+      --surface: rgba(255, 255, 255, 0.02);
+      --border: rgba(255, 255, 255, 0.07);
+      --text-primary: #f0e9d6;
+      --text-secondary: rgba(232, 228, 220, 0.55);
+      --text-muted: rgba(232, 228, 220, 0.25);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: #e8e4dc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--gold);
+      color: var(--bg);
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 999;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0.5rem; }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.3rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav h1 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+
+    nav ul a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover,
+    nav ul a[aria-current="page"] { color: var(--gold); }
+
+    /* Main */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5.5rem 3rem 7rem;
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Headings */
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    h2 em { font-style: italic; color: var(--gold); }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    /* Divider */
+    .divider {
+      height: 0.5px;
+      background: rgba(255, 255, 255, 0.06);
+      margin: 4rem 0;
+    }
+
+    /* Intro grid */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-bottom: 0;
+    }
+
+    .intro-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+
+    /* Stats */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      padding: 1.4rem 1.2rem;
+    }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(232, 228, 220, 0.35);
+      margin-top: 0.35rem;
+    }
+
+    /* Portrait placeholder */
+    .portrait {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--gold-faint);
+      border: 0.5px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0.35;
+    }
+
+    .portrait-initials {
+      font-family: var(--serif);
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: rgba(201, 169, 110, 0.25);
+      line-height: 1;
+    }
+
+    .portrait-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(201, 169, 110, 0.35);
+    }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .card:hover {
+      border-color: var(--gold-border);
+      background: rgba(201, 169, 110, 0.03);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      font-size: 1.5rem;
+      color: rgba(201, 169, 110, 0.45);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .card p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
+
+    /* Values row */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .value {
+      padding: 1.5rem 0.5rem 1.5rem 0;
+      border-top: 0.5px solid var(--gold-border);
+    }
+
+    .value-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .value-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* CTA */
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 0.5px solid rgba(232, 228, 220, 0.2);
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+      padding: 2.5rem 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro-grid { animation: fadeUp 0.7s 0.1s ease both; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+      nav ul { gap: 1.2rem; flex-wrap: wrap; }
+      main { padding: 3.5rem 1.5rem 5rem; }
+      .intro-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .portrait { aspect-ratio: 4 / 3; max-height: 280px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: repeat(3, 1fr); }
+      footer { padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      h2 { font-size: 2rem; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+      .cta-row { flex-direction: column; }
+      .btn { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <nav aria-label="Main Navigation">
+      <h1>Pavan Talladi</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section aria-labelledby="about-heading">
+
+      <!-- Intro -->
+      <div class="intro-grid">
+        <div>
+          <p class="eyebrow">About me</p>
+          <h2 id="about-heading">Crafting the <em>web</em><br>with purpose</h2>
+          <p class="intro-text">
+            I am a passionate web developer focused on semantic HTML, accessibility,
+            and responsive design. I believe every user deserves a seamless digital
+            experience — regardless of ability, device, or connection speed.
+          </p>
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-num">3+</div>
+              <div class="stat-label">Years coding</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Projects built</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">AA</div>
+              <div class="stat-label">WCAG level</div>
+            </div>
+          </div>
+        </div>
+        <div class="portrait" aria-hidden="true">
+          <div class="portrait-initials">PT</div>
+          <div class="portrait-label">Pavan Talladi</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Background cards -->
+      <p class="eyebrow">Background</p>
+      <div class="cards-grid">
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422A12.083 12.083 0 0 1 18 21l-6-3-6 3a12.083 12.083 0 0 1-.16-10.422L12 14z"/></svg>
+          </span>
+          <h3>Education</h3>
+          <p>B.Tech in Computer Science — a strong foundation in algorithms, systems, and software engineering that underpins everything I build.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <h3>Goals</h3>
+          <p>Building inclusive and accessible digital experiences — creating products where no user is left behind and every interface is a joy to use.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </span>
+          <h3>Approach</h3>
+          <p>Semantic-first development — writing clean, meaningful HTML before layering in style and behavior for maximum robustness and maintainability.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </span>
+          <h3>Passion</h3>
+          <p>Accessibility advocacy and web standards — contributing to open-source tools and mentoring peers on inclusive design principles.</p>
+        </article>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Values -->
+      <p class="eyebrow">Values</p>
+      <div class="values-grid">
+        <div class="value">
+          <div class="value-title">Inclusion</div>
+          <div class="value-text">Every interface should work for every person, regardless of ability or context.</div>
+        </div>
+        <div class="value">
+          <div class="value-title">Clarity</div>
+          <div class="value-text">Clean code and clear communication lead to better products and stronger teams.</div>
+        </div>
+        <div class="value">
+          <div class="value-title">Craft</div>
+          <div class="value-text">Details matter — from pixel-perfect spacing to millisecond load times.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- CTA -->
+      <div class="cta-row">
+        <a href="projects.html" class="btn btn-gold">View Projects</a>
+        <a href="contact.html" class="btn btn-ghost">Get in Touch</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <p>&copy; 2026 Pavan Talladi. All rights reserved.</p>
+      <p>Pavan Talladi</p>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card, .stat, .value').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(14px)';
+      el.style.transition = `opacity 0.5s ${i * 0.07}s ease, transform 0.5s ${i * 0.07}s ease`;
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
